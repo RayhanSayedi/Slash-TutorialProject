@@ -3,6 +3,8 @@
 #include "Components/CapsuleComponent.h"
 #include "Pawns/Bird.h"
 
+#include "Slash/DebugMacros.h"
+
 // Sets default values
 ABird::ABird()
 {
@@ -24,6 +26,8 @@ void ABird::BeginPlay()
 void ABird::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	
+	DRAW_SPHERE(GetActorLocation())
 
 }
 
