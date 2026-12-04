@@ -3,9 +3,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "InputActionValue.h"
 #include "GameFramework/Pawn.h"
 #include "Bird.generated.h"
 
+
+class UInputAction;
+class UInputMappingContext;
 class UCapsuleComponent;
 class USkeletalMeshComponent;
 
@@ -26,6 +30,13 @@ protected:
 
 	virtual void BeginPlay() override;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
+	UInputMappingContext* BirdMappingContext;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
+	UInputAction* MoveAction;
+	
+	void Move(const FInputActionValue& Value);
 	
 private:
 	UPROPERTY(VisibleAnywhere)
